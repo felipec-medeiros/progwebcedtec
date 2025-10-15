@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projeto: Desenvolvimento Web Full Stack — Instruções</title>
+
+  <!-- Estilos embutidos para facilitar cópia/colagem -->
+  <style>
+    /* ====== Variáveis de cor e reset básico ====== */
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --accent:#ef7b2f;
+      --accent-dark:#d9661f;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.8);
+      --shadow: 0 6px 18px rgba(33,33,33,0.08);
+      --success:#2f9e44;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg,var(--bg), #ffffff 60%);
+      color:#1f2937;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+    }
+
+    /* ====== Layout principal ====== */
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    header.site-head{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .logo{
+      width:72px;
+      height:72px;
+      border-radius:12px;
+      background:var(--accent);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      box-shadow:var(--shadow);
+      flex:0 0 72px;
+    }
+    .title{
+      flex:1;
+    }
+    .title h1{
+      font-size:1.3rem;
+      margin:0 0 4px 0;
+      color:var(--accent-dark);
+    }
+    .title p{margin:0;color:var(--muted);font-size:.95rem}
+
+    /* ====== Grid principal ====== */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* ====== Card / Section ====== */
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(20,20,20,0.03);
+    }
+    h2{margin:0 0 10px 0;color:var(--accent-dark)}
+    h3{margin:12px 0 8px 0;color:#333;font-size:1rem}
+
+    /* ====== Style lista e destaques ====== */
+    .lead{font-size:1rem;color:#334155;margin-bottom:12px}
+    ul.check{padding-left:18px}
+    ul.check li{margin:8px 0}
+    strong{color:#111}
+
+    /* ====== Tabela de critérios ====== */
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:8px;
+      font-size:.95rem;
+    }
+    thead th{
+      text-align:left;
+      padding:8px;
+      background:linear-gradient(90deg,#fff,#fffaf0);
+      color:#111;
+      border-bottom:1px solid rgba(0,0,0,0.06);
+    }
+    tbody td{
+      padding:10px 8px;
+      border-bottom:1px dashed rgba(0,0,0,0.04);
+      color:#333;
+    }
+    .percent{font-weight:700;color:var(--accent-dark)}
+
+    /* ====== Checklist lateral ====== */
+    .aside-list{display:flex;flex-direction:column;gap:12px}
+    .aside-item{background:linear-gradient(180deg,#fff,#fffaf0);padding:12px;border-radius:8px}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem}
+
+    /* ====== Footer simples ====== */
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:.92rem}
+
+    /* ====== Botões/links ====== */
+    .cta{
+      display:inline-block;
+      background:var(--accent);
+      color:#fff;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      transition:transform .12s ease, box-shadow .12s;
+      box-shadow: 0 6px 14px rgba(239,123,47,0.12);
+    }
+    .cta:hover{transform:translateY(-3px);box-shadow: 0 12px 28px rgba(239,123,47,0.14)}
+
+    /* ====== Pequenos blocos explicativos ====== */
+    .note{
+      background:#fff9f2;
+      border-left:4px solid var(--accent);
+      padding:10px;
+      border-radius:8px;
+      color:#5b4636;
+      font-size:.95rem;
+    }
+
+    /* ====== Responsividade simples ====== */
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr; padding-bottom:40px}
+      .title h1{font-size:1.1rem}
+    }
+
+    /* ====== Impressão opcional ====== */
+    @media print{
+      body{background:#fff;padding:0}
+      .cta{display:none}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HEADER -->
+    <header class="site-head">
+      <div class="logo">WC</div>
+      <div class="title">
+        <h1>Projeto: Desenvolvimento Web Full Stack</h1>
+        <p class="lead">Entenda o que deve ser feito — requisitos, entregas, critérios e dicas para organizar o desenvolvimento.</p>
+      </div>
+      <!-- ação rápida -->
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="cta" href="#entrega">Prazo: 05/11/2025</a>
+      </div>
+    </header>
+
+    <!-- GRID: conteúdo + lateral -->
+    <div class="grid">
+
+      <!-- MAIN (conteúdo principal) -->
+      <main class="card">
+
+        <!-- Seção 1 -->
+        <section>
+          <h2>1. Objetivo do Trabalho</h2>
+          <p>Desenvolva uma <strong>aplicação web funcional</strong> com interação entre front-end e back-end, demonstrando domínio das tecnologias fundamentais (HTML, CSS, JavaScript, PHP e MySQL).</p>
+        </section>
+
+        <!-- Seção 2 -->
+        <section style="margin-top:14px">
+          <h2>2. Escolha do Tema</h2>
+          <p class="lead"><strong>Selecione UM</strong> dos tipos abaixo:</p>
+          <ul class="check">
+            <li><strong>Site Institucional / Comercial</strong> — ex.: loja virtual, site de serviços, portfólio empresarial.</li>
+            <li><strong>Sistema Web</strong> — ex.: sistema de tarefas, controle de estoque, biblioteca virtual.</li>
+            <li><strong>Jogo Web Interativo</strong> — ex.: jogo da memória, quiz, jogo de cartas.</li>
+          </ul>
+        </section>
+
+        <!-- Seção 3 -->
+        <section style="margin-top:16px">
+          <h2>3. Requisitos Técnicos Obrigatórios</h2>
+
+          <h3>Front-end (HTML + CSS + JavaScript)</h3>
+          <ul class="check">
+            <li>Estrutura semântica em HTML5</li>
+            <li>Layout responsivo (mobile e desktop)</li>
+            <li>Navegação consistente entre páginas</li>
+            <li>Interatividade com JavaScript (validações, animações, feedbacks)</li>
+          </ul>
+
+          <h3 style="margin-top:10px">Back-end (PHP + MySQL)</h3>
+          <ul class="check">
+            <li>Sistema de cadastro e login de usuários</li>
+            <li>Conexão com banco MySQL (persistência)</li>
+            <li>CRUD (Create, Read, Update, Delete) de pelo menos uma entidade</li>
+            <li>Validação de dados no servidor</li>
+            <li>Uso de <em>sessions</em> para controle de autenticação</li>
+          </ul>
+
+          <h3 style="margin-top:10px">Estrutura mínima</h3>
+          <p>O projeto deve conter no mínimo <strong>5 páginas interligadas</strong> (ex.: home, cadastro, login, perfil e uma página específica do tema).</p>
+        </section>
+
+        <!-- Seção 4 -->
+        <section style="margin-top:16px">
+          <h2>4. Funcionalidades Exigidas</h2>
+
+          <h3>Sistema de Usuários</h3>
+          <ul class="check">
+            <li>Cadastro com confirmação de senha</li>
+            <li>Login com autenticação segura (senhas com hash)</li>
+            <li>Logout seguro</li>
+            <li>Dados armazenados no MySQL (usuário, email, senha hash)</li>
+          </ul>
+
+          <h3 style="margin-top:10px">Conteúdo Dinâmico</h3>
+          <ul class="check">
+            <li>Área restrita para usuários autenticados</li>
+            <li>Conteúdo que varia conforme o usuário</li>
+            <li>Persistência de dados no banco (ex.: itens de perfil, registros)</li>
+          </ul>
+        </section>
+
+        <!-- Seção 5 -->
+        <section style="margin-top:16px">
+          <h2>5. Critérios de Avaliação</h2>
+
+          <table aria-label="Critérios de avaliação">
+            <thead>
+              <tr><th>Categoria</th><th>Peso</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Funcionalidade e atendimento aos requisitos</td><td class="percent">40%</td></tr>
+              <tr><td>Qualidade do código e organização</td><td class="percent">25%</td></tr>
+              <tr><td>Design e usabilidade</td><td class="percent">20%</td></tr>
+              <tr><td>Criatividade e originalidade</td><td class="percent">15%</td></tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:12px" class="note">
+            <strong>Observação:</strong> entregue código limpo, comentários onde fizer sentido e boa organização de arquivos (pastas separadas para front, back e assets).
+          </div>
+        </section>
+
+        <!-- Seção 6 -->
+        <section id="entrega" style="margin-top:16px">
+          <h2>6. Entrega</h2>
+          <p class="lead"><strong>Data Limite:</strong> <span style="font-weight:800">05 de Novembro de 2025</span></p>
+
+          <h3>Itens para entregar</h3>
+          <ol class="check">
+            <li>Código-fonte completo (arquivos HTML, CSS, JS, PHP)</li>
+            <li>Script SQL para criação do banco de dados</li>
+            <li>Relatório/documentação breve (2–3 páginas) contendo:
+              <ul style="margin-top:8px">
+                <li>Funcionalidades implementadas</li>
+                <li>Estrutura do banco de dados</li>
+                <li>Dificuldades encontradas e soluções</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Seção 7 -->
+        <section style="margin-top:16px">
+          <h2>7. Sugestões de Melhoria (opcionais)</h2>
+          <ul class="check">
+            <li>Uso de frameworks CSS (Bootstrap, Tailwind) para um design mais rápido</li>
+            <li>API RESTful com PHP</li>
+            <li>AJAX/fetch para melhorar UX (sem reload de página)</li>
+            <li>Recuperação de senha segura</li>
+            <li>Upload e manipulação de imagens</li>
+          </ul>
+        </section>
+
+        <!-- Observações finais -->
+        <section style="margin-top:16px">
+          <h2>Observações Finais</h2>
+          <ul class="check">
+            <li>O projeto deve ser funcional: todos os links e formulários devem operar corretamente.</li>
+            <li>Teste em diferentes navegadores e dispositivos.</li>
+            <li>Foco na qualidade do código e documentação, não apenas na quantidade de features.</li>
+            <li>Documente seu processo de desenvolvimento (commits, decisões, mudanças).</li>
+          </ul>
+
+          <p style="margin-top:12px;font-weight:800;color:var(--accent-dark);font-size:1.05rem">BORA PLANEJAR E CODAR 🚀</p>
+        </section>
+      </main>
+
+      <!-- ASIDE (painel lateral com resumo e dicas) -->
+      <aside class="card" aria-labelledby="resumo-title">
+        <h2 id="resumo-title">Resumo & Checklist</h2>
+
+        <div class="aside-list">
+          <div class="aside-item">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <strong>Prazo</strong>
+                <div style="color:var(--muted)">05 de Novembro de 2025</div>
+              </div>
+              <div><span class="badge">IMPORTANTE</span></div>
+            </div>
+          </div>
+
+          <div class="aside-item">
+            <strong>Entrega rápida</strong>
+            <ul style="margin:10px 0 0 16px;color:var(--muted)">
+              <li>Zip ou repositório Git (GitHub)</li>
+              <li>Arquivo SQL com criação do banco</li>
+              <li>Breve relatório (2–3 páginas)</li>
+            </ul>
+          </div>
+
+          <div class="aside-item">
+            <strong>Dicas para começar</strong>
+            <ul style="margin:10px 0 0 16px;color:var(--muted)">
+              <li>Esboce as telas (wireframes) antes de codar</li>
+              <li>Implemente o fluxo de cadastro/login primeiro</li>
+              <li>Faça commits pequenos e frequentes</li>
+            </ul>
+          </div>
+
+          <div class="aside-item">
+            <strong>Recursos</strong>
+            <ul style="margin:10px 0 0 16px;color:var(--muted)">
+              <li>MDN Web Docs — referência HTML/CSS/JS</li>
+              <li>PHP.net — referência PHP</li>
+              <li>W3Schools / SQLBolt — tutoriais rápidos</li>
+            </ul>
+          </div>
+
+          <div style="text-align:center;margin-top:6px">
+            <a class="cta" href="#entrega">Ver Checklist de Entrega</a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <footer>
+      <div class="card" style="display:inline-block;margin-top:14px">
+        <small>Qualquer dúvida: traga durante a aula ou envie mensagem com o assunto "<strong>Projeto Web</strong>".</small>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
